@@ -23,13 +23,12 @@ enum BoundaryType {
 
 // Тип функционального граничного условия
 enum BoundaryFunctionType {
-    CONSTANT = 0,      // константа
-    LINEAR = 1,        // линейная: a*x + b (или a*y + b)
-    SINE = 2,          // синус: a*sin(b*x) + c (или a*sin(b*y) + c)
-    COSINE = 3,        // косинус: a*cos(b*x) + c (или a*cos(b*y) + c)
-    PARABOLIC = 4,     // парабола: a*x^2 + b*x + c (или a*y^2 + b*y + c)
-    EXPONENTIAL = 5,   // экспонента: a*exp(b*x) + c (или a*exp(b*y) + c)
-    GAUSSIAN = 6       // Гаусс: a*exp(-(x-b)^2/c^2) (или для y)
+    LINEAR = 0,        // линейная: a*x + b (или a*y + b)
+    SINE = 1,          // синус: a*sin(b*x) + c (или a*sin(b*y) + c)
+    COSINE = 2,        // косинус: a*cos(b*x) + c (или a*cos(b*y) + c)
+    PARABOLIC = 3,     // парабола: a*x^2 + b*x + c (или a*y^2 + b*y + c)
+    EXPONENTIAL = 4,   // экспонента: a*exp(b*x) + c (или a*exp(b*y) + c)
+    GAUSSIAN = 5       // Гаусс: a*exp(-(x-b)^2/c^2) (или для y)
 };
 
 struct BoundaryCondition {
@@ -165,10 +164,13 @@ int main()
 
         if (init_choice == 1) {
             // Центральная горячая точка
+            double temp;
+            cout << "Введите начальную температуру: ";
+            cin >> temp;
             for (int i = 0; i < N; ++i) {
                 for (int j = 0; j < N; ++j) {
                     if (i == N/2 && j == N/2) {
-                        state.data[i * N + j] = 1.0;
+                        state.data[i * N + j] = temp;
                     } else {
                         state.data[i * N + j] = 0.0;
                     }
